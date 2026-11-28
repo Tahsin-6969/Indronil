@@ -1,0 +1,165 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated operator profile and Jarvis OS preferences",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Operator display name"
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["en", "bn"],
+          "description": "Active assistant language (en or bn)"
+        },
+        "voiceAutoSpeak": {
+          "type": "boolean",
+          "description": "Whether Jarvis automatically reads replies aloud via TTS"
+        },
+        "continuousListening": {
+          "type": "boolean",
+          "description": "Whether visible continuous listening mode is enabled"
+        },
+        "speechRate": {
+          "type": "number",
+          "description": "TTS speech rate multiplier between 0.5 and 2.0"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "preferredLanguage",
+        "voiceAutoSpeak",
+        "continuousListening",
+        "speechRate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A persistent AI conversation session owned by the user",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner"
+        },
+        "title": {
+          "type": "string",
+          "description": "Session title"
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "bn"],
+          "description": "Primary language of the session"
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "description": "Latest message preview snippet"
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Total messages in this conversation"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "language",
+        "lastMessagePreview",
+        "messageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual user or assistant turn inside a conversation",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Denormalized Firebase Auth UID of the conversation owner"
+        },
+        "conversationId": {
+          "type": "string",
+          "description": "Parent conversation document ID"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"],
+          "description": "Message author role"
+        },
+        "content": {
+          "type": "string",
+          "description": "Message text content"
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "bn"],
+          "description": "Language of the message (en or bn)"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["text", "voice"],
+          "description": "Input/output modality"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "userId",
+        "conversationId",
+        "role",
+        "content",
+        "language",
+        "source",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Stores operator settings and preferences keyed by Firebase Auth UID"
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Stores user conversation threads"
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Stores ordered text and voice chat messages for a conversation"
+    }
+  }
+}

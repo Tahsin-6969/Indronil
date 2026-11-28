@@ -1,0 +1,6 @@
+{
+  "name": "Jarvis AI",
+  "description": "Futuristic AI personal assistant OS featuring holographic core visuals, bilingual Bengali and English voice and text chat, Gemini AI, and cloud-synced conversation history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
